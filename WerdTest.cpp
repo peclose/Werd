@@ -71,3 +71,23 @@ TEST(WerdTest, guess_after_limit) {
 	game.guess("aaaaaa");
 	ASSERT_EQ( true, game.guess("Secret") );
 }
+
+//Distance Function
+TEST(WerdTest, distance_match) {
+	Werd game("Secret");
+	ASSERT_EQ( 0, game.distance("Secret") );
+}
+TEST(WerdTest, distance_different_length) {
+	Werd game("Secret");
+	ASSERT_EQ( 6, game.distance("a") );
+}
+TEST(WerdTest, distance_different_case) {
+	Werd game("Secret");
+	ASSERT_EQ( 1, game.distance("secret") );
+	ASSERT_EQ( 6, game.distance("sECRET") );
+	ASSERT_EQ( 5, game.distance("SECRET") );
+}
+TEST(WerdTest, distance_same_case_different_word) {
+	Werd game("Secret");
+	ASSERT_EQ( 6, game.distance("Fungus") );
+}
