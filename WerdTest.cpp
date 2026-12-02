@@ -20,7 +20,8 @@ TEST(WerdTest, smoke_test) {
   ASSERT_EQ( true, game.guess("Secret") );
 }
 
-TEST(WerdTest, guess_count_check) {
+//Guesses Function
+TEST(WerdTest, guesses_count) {
 	Werd game("Secret");
 	ASSERT_EQ( 0, game.guesses() );
 	game.guess("aaaaaa");
@@ -37,4 +38,36 @@ TEST(WerdTest, guess_count_check) {
 	ASSERT_EQ( 6, game.guesses() );
 	game.guess("aaaaaa");
 	ASSERT_EQ( 6, game.guesses() );
+}
+
+//Guess Function
+TEST(WerdTest, guess_empty_guess) {
+	Werd game("Secret");
+	ASSERT_EQ( false, game.guess("") );
+}
+TEST(WerdTest, guess_different_case) {
+	Werd game("Secret");
+	ASSERT_EQ( false, game.guess("secret") );
+	ASSERT_EQ( false, game.guess("seCret") );
+	ASSERT_EQ( false, game.guess("SECRET") );
+	ASSERT_EQ( false, game.guess("sECRET") );
+}
+TEST(WerdTest, guess_diff_size) {
+	Werd game("Secret");
+	ASSERT_EQ( false, game.guess("Secrets") );
+	ASSERT_EQ( false, game.guess("sSecret") );
+	ASSERT_EQ( false, game.guess("Seccret") );
+	ASSERT_EQ( false, game.guess("ecret") );
+	ASSERT_EQ( false, game.guess("Secre") );
+	ASSERT_EQ( false, game.guess("Seret") );
+}
+TEST(WerdTest, guess_after_limit) {
+	Werd game("Secret");
+	game.guess("aaaaaa");
+	game.guess("aaaaaa");
+	game.guess("aaaaaa");
+	game.guess("aaaaaa");
+	game.guess("aaaaaa");
+	game.guess("aaaaaa");
+	ASSERT_EQ( true, game.guess("Secret") );
 }
