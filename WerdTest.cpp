@@ -71,6 +71,13 @@ TEST(WerdTest, guess_after_limit) {
 	game.guess("aaaaaa");
 	ASSERT_EQ( true, game.guess("Secret") );
 }
+TEST(WerdTest, guess_increment_different_length){
+	Werd game("Secret");
+	game.guess("aaaaaa");
+	ASSERT_EQ( 1, game.guesses() );
+	game.guess("a");
+	ASSERT_EQ( 1, game.guesses() );
+}
 
 //Distance Function
 TEST(WerdTest, distance_match) {
